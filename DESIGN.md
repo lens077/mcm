@@ -28,11 +28,13 @@ colors:
 
 ## 图标
 
-`design/` 里是审阅通过的品牌图像的派生副本（源在 Libra 仓库 `docs/brand/icons/source/pyxis-{light,dark}.png`）：节点树——根节点是黄绿罗盘环 + 竖菱指针，两条线分出两个子节点；节点星在根节点顶部。浅色纸底 / 深色板岩底两版跟随系统外观，Dock 用深色版。不要手改 PNG；改图标就重出源图，再在 Libra 仓库跑 `python3 tools/brand-icon/build-image-icons.py pyxis && bash tools/brand-icon/install.sh pyxis`，它会：
+R12-B「大纲与依赖图」已审阅通过。SVG 母版为 `design/pyxis-r12-b-light.svg`，深色与小尺寸变体也在同目录；不要再使用旧 Libra 图标安装器覆盖它们。
 
-- `design/icon-1024.png`（= 深色）→ `tauri icon` → `src-tauri/icons/`（只保留仓库已跟踪的 6 个文件）
-- `favicon-light.png` / `favicon-dark.png` / `favicon.png` → `public/`（应用侧栏标记与 WebView 页签）与 `site/public/`（官网），用 `<picture>` / `<link media>` 跟随系统外观
-- `design/tray-iconTemplate*.png`：Pyxis 暂无菜单栏图标，模板留作备用
+- `design/icon-1024.png`（浅底默认）和两套 1024px 位图由 SVG 渲染。
+- `src-tauri/icons/` 保留已有六种打包资源；ICNS/ICO 的 16/32px 嵌入简化版。
+- `public/favicon{,-light,-dark}.png` 与 `site/public/` 同步；默认浅底，侧栏和页签按系统外观切换深色变体。
+- `design/tray-iconTemplate*.png` 是单色备用模板；Pyxis 暂无菜单栏图标。
+
 
 ## 颜色
 
